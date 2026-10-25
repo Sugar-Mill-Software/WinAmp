@@ -364,6 +364,37 @@
     }
   });
 
+  // ---- Playlist load / edit / restore ----
+  window.winamp.onLoadPlaylist((files) => {
+    if (!files) return;
+    audio.pause();
+    isPlaying = false;
+    playlist = files;
+    currentTrackIndex = -1;
+    sendPlaylistUpdate();
+    if (playlist.length > 0) playTrack(0);
+  });
+
+  window.winamp.onSetPlaylist((files) => {
+    if (!Array.isArray(files)) return;
+    const currentPath = playlist[currentTrackIndex];
+    playlist = files;
+    currentTrackIndex = currentPath ? playlist.indexOf(currentPath) : -1;
+    if (currentTrackIndex < 0 && playlist.length === 0) {
+      audio.pause();
+      isPlaying = false;
+    }
+    sendPlaylistUpdate();
+  });
+
+  // Restore the last playlist on startup (without auto-playing)
+  window.winamp.getLastPlaylist().then((files) => {
+    if (files && files.length > 0 && playlist.length === 0) {
+      playlist = files;
+      loadTrack(0);
+    }
+  });
+
   // ---- IPC: Play track from playlist ----
   window.winamp.onPlayTrack((index) => {
     playTrack(index);

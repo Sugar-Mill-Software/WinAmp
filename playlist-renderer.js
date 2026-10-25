@@ -13,6 +13,31 @@
   const plAdd = document.getElementById('pl-add');
   const plRem = document.getElementById('pl-rem');
   const plClear = document.getElementById('pl-clear');
+  const plSave = document.getElementById('pl-save');
+  const plLoad = document.getElementById('pl-load');
+
+  function flashInfo(msg) {
+    plInfo.textContent = msg;
+    setTimeout(() => renderPlaylist(), 2000);
+  }
+
+  async function savePlaylist() {
+    if (tracks.length === 0) return flashInfo('Nothing to save');
+    const res = await window.winamp.savePlaylist(tracks.map((t) => t.path));
+    if (res && res.ok) flashInfo(`Saved ${res.count} tracks`);
+    else if (res && res.error) flashInfo(res.error);
+  }
+
+  async function loadPlaylist() {
+    const res = await window.winamp.loadPlaylist();
+    if (res && res.ok) {
+      selectedIndex = -1;
+      flashInfo(res.missing ? `Loaded ${res.count}, ${res.missing} missing` : `Loaded ${res.count} tracks`);
+    }
+  }
+
+  plSave.addEventListener('click', savePlaylist);
+  plLoad.addEventListener('click', loadPlaylist);
 
   function renderPlaylist() {
     content.innerHTML = '';
@@ -87,6 +112,7 @@
       tracks.splice(selectedIndex, 1);
       if (selectedIndex >= tracks.length) selectedIndex = tracks.length - 1;
       renderPlaylist();
+      window.winamp.playlistSet(tracks.map((t) => t.path));
     }
   });
 
@@ -94,6 +120,7 @@
     tracks = [];
     selectedIndex = -1;
     renderPlaylist();
+    window.winamp.playlistSet([]);
   });
 
   // Drag & Drop on playlist
@@ -117,12 +144,16 @@
 
     if (files.length > 0) {
       // Send to main window to add
-      window.winamp.onAddFiles && window.winamp.onAddFiles(files);
+      window.winamp.playlistAddPaths(files);
     }
   });
 
   // Keyboard shortcuts
   document.addEventListener('keydown', (e) => {
+    if (e.metaKey || e.ctrlKey) {
+      if (e.key === 's') { e.preventDefault(); savePlaylist(); return; }
+      if (e.key === 'o') { e.preventDefault(); loadPlaylist(); return; }
+    }
     switch (e.key) {
       case 'ArrowDown':
         e.preventDefault();

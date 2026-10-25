@@ -21,4 +21,11 @@ contextBridge.exposeInMainWorld('winamp', {
   onEqWindowClosed: (callback) => ipcRenderer.on('eq-window-closed', () => callback()),
   setZoom: (zoom) => ipcRenderer.send('set-zoom', zoom),
   getZoom: () => ipcRenderer.invoke('get-zoom'),
+  savePlaylist: (paths) => ipcRenderer.invoke('playlist-save', paths),
+  loadPlaylist: () => ipcRenderer.invoke('playlist-load'),
+  getLastPlaylist: () => ipcRenderer.invoke('get-last-playlist'),
+  playlistSet: (paths) => ipcRenderer.send('playlist-set', paths),
+  playlistAddPaths: (paths) => ipcRenderer.send('playlist-add-paths', paths),
+  onLoadPlaylist: (callback) => ipcRenderer.on('load-playlist', (_, files) => callback(files)),
+  onSetPlaylist: (callback) => ipcRenderer.on('set-playlist', (_, files) => callback(files)),
 });

@@ -203,7 +203,115 @@ ipcMain.on('toggle-eq', () => {
   }
 });
 
+// ---- Playlist persistence (save/load .m3u, remember last playlist) ----
+const AUDIO_EXTS = ['.mp3', '.wav', '.ogg', '.flac', '.aac', '.m4a', '.wma', '.opus', '.webm'];
+const lastPlaylistFile = () => path.join(app.getPath('userData'), 'last-playlist.json');
+let lastPlaylistData = [];
+
+function persistLastPlaylist(paths) {
+  try {
+    fs.writeFileSync(lastPlaylistFile(), JSON.stringify({ paths }, null, 2));
+  } catch (err) {
+    console.error('Could not persist playlist:', err);
+  }
+}
+
+function buildM3U(paths) {
+  const lines = ['#EXTM3U'];
+  for (const p of paths) {
+    lines.push(`#EXTINF:-1,${path.basename(p, path.extname(p))}`);
+    lines.push(p);
+  }
+  return lines.join('\n') + '\n';
+}
+
+function resolveEntry(entry, baseDir) {
+  let e = entry.trim();
+  if (!e) return null;
+  if (e.startsWith('file://')) {
+    try { e = decodeURIComponent(new URL(e).pathname); } catch { return null; }
+  }
+  return path.isAbsolute(e) ? e : path.resolve(baseDir, e);
+}
+
+function parsePlaylistFile(filePath) {
+  const text = fs.readFileSync(filePath, 'utf8').replace(/^\uFEFF/, '');
+  const baseDir = path.dirname(filePath);
+  const out = [];
+  const isPls = path.extname(filePath).toLowerCase() === '.pls';
+  for (const raw of text.split(/\r?\n/)) {
+    const line = raw.trim();
+    if (!line) continue;
+    let entry = null;
+    if (isPls) {
+      const m = line.match(/^File\d+=(.*)$/i);
+      if (m) entry = m[1];
+    } else if (!line.startsWith('#')) {
+      entry = line;
+    }
+    if (entry === null) continue;
+    const resolved = resolveEntry(entry, baseDir);
+    if (resolved) out.push(resolved);
+  }
+  return out;
+}
+
+ipcMain.handle('playlist-save', async (event, paths) => {
+  const list = Array.isArray(paths) && paths.length ? paths : lastPlaylistData;
+  if (!list.length) return { ok: false, error: 'Playlist is empty' };
+  const win = BrowserWindow.fromWebContents(event.sender) || mainWindow;
+  const result = await dialog.showSaveDialog(win, {
+    title: 'Save Playlist',
+    defaultPath: path.join(app.getPath('music'), 'playlist.m3u'),
+    filters: [{ name: 'M3U Playlist', extensions: ['m3u', 'm3u8'] }],
+  });
+  if (result.canceled || !result.filePath) return { ok: false, canceled: true };
+  fs.writeFileSync(result.filePath, buildM3U(list), 'utf8');
+  return { ok: true, filePath: result.filePath, count: list.length };
+});
+
+ipcMain.handle('playlist-load', async (event) => {
+  const win = BrowserWindow.fromWebContents(event.sender) || mainWindow;
+  const result = await dialog.showOpenDialog(win, {
+    title: 'Load Playlist',
+    properties: ['openFile'],
+    filters: [{ name: 'Playlists', extensions: ['m3u', 'm3u8', 'pls'] }],
+  });
+  if (result.canceled || result.filePaths.length === 0) return { ok: false, canceled: true };
+  const all = parsePlaylistFile(result.filePaths[0]);
+  const files = all.filter((f) => fs.existsSync(f));
+  if (mainWindow && !mainWindow.isDestroyed()) {
+    mainWindow.webContents.send('load-playlist', files);
+  }
+  return { ok: true, count: files.length, missing: all.length - files.length };
+});
+
+ipcMain.handle('get-last-playlist', () => {
+  try {
+    const { paths } = JSON.parse(fs.readFileSync(lastPlaylistFile(), 'utf8'));
+    return (paths || []).filter((f) => fs.existsSync(f));
+  } catch {
+    return [];
+  }
+});
+
+// Playlist window edits (remove / clear) and drops go back to the main window,
+// which owns the real playlist.
+ipcMain.on('playlist-set', (event, paths) => {
+  if (mainWindow && !mainWindow.isDestroyed()) {
+    mainWindow.webContents.send('set-playlist', paths);
+  }
+});
+
+ipcMain.on('playlist-add-paths', (event, paths) => {
+  if (mainWindow && !mainWindow.isDestroyed()) {
+    mainWindow.webContents.send('add-files-to-playlist', paths);
+  }
+});
+
 ipcMain.on('playlist-update', (event, playlist) => {
+  lastPlaylistData = playlist.map((t) => t.path);
+  persistLastPlaylist(lastPlaylistData);
   if (playlistWindow && !playlistWindow.isDestroyed()) {
     playlistWindow.webContents.send('playlist-data', playlist);
   }
