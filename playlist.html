@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Playlist</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="playlist-window">
+    <!-- Title Bar -->
+    <div class="playlist-titlebar" id="pl-titlebar">
+      <div class="titlebar-grip left"></div>
+      <div class="titlebar-text">
+        <span style="color: #ffdd88;">W</span>INAMP PLAYLIST
+      </div>
+      <div class="titlebar-buttons" style="-webkit-app-region: no-drag;">
+        <button class="tb-btn tb-shade" title="Shade">▬</button>
+        <button class="tb-btn tb-close" id="pl-close" title="Close">×</button>
+      </div>
+    </div>
+
+    <!-- Playlist Content -->
+    <div class="playlist-content" id="playlist-content">
+      <div class="playlist-empty" style="padding: 20px; text-align: center; color: #555; font-size: 9px;">
+        No tracks loaded.<br>Use the main window to open files.
+      </div>
+    </div>
+
+    <!-- Bottom Buttons -->
+    <div class="playlist-bottom">
+      <div class="playlist-buttons">
+        <button class="pl-btn" id="pl-add" title="Add files">+ ADD</button>
+        <button class="pl-btn" id="pl-rem" title="Remove selected">- REM</button>
+        <button class="pl-btn" id="pl-clear" title="Clear playlist">CLR</button>
+      </div>
+      <div class="playlist-info" id="pl-info">0 tracks</div>
+    </div>
+  </div>
+
+  <script src="playlist-renderer.js"></script>
+</body>
+</html>

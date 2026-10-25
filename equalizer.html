@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Equalizer</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="eq-window">
+    <!-- Title Bar -->
+    <div class="eq-titlebar" id="eq-titlebar">
+      <div class="titlebar-grip left"></div>
+      <div class="titlebar-text">
+        <span style="color: #aaf;">W</span>INAMP EQUALIZER
+      </div>
+      <div class="titlebar-buttons" style="-webkit-app-region: no-drag;">
+        <button class="tb-btn tb-close" id="eq-close" title="Close">×</button>
+      </div>
+    </div>
+
+    <!-- EQ Content -->
+    <div class="eq-content">
+      <!-- Toggle row -->
+      <div class="eq-toggle-row">
+        <button class="eq-on-btn active" id="eq-on-off">ON</button>
+        <button class="eq-preset-btn" id="eq-reset">RESET</button>
+        <button class="eq-preset-btn" id="eq-preset-rock">ROCK</button>
+        <button class="eq-preset-btn" id="eq-preset-pop">POP</button>
+        <button class="eq-preset-btn" id="eq-preset-jazz">JAZZ</button>
+        <button class="eq-preset-btn" id="eq-preset-classic">CLASS</button>
+      </div>
+
+      <!-- EQ Sliders -->
+      <div class="eq-sliders">
+        <!-- Preamp -->
+        <div class="eq-band eq-preamp">
+          <input type="range" class="eq-slider-vertical" id="eq-preamp" min="-12" max="12" value="0" step="0.5">
+          <div class="eq-band-label">PRE</div>
+        </div>
+
+        <!-- Separator -->
+        <div style="width: 1px; height: 48px; background: #333; margin: 0 2px; align-self: flex-start; margin-top: 0;"></div>
+
+        <!-- 10 bands -->
+        <div class="eq-band">
+          <input type="range" class="eq-slider-vertical" data-band="0" min="-12" max="12" value="0" step="0.5">
+          <div class="eq-band-label">60</div>
+        </div>
+        <div class="eq-band">
+          <input type="range" class="eq-slider-vertical" data-band="1" min="-12" max="12" value="0" step="0.5">
+          <div class="eq-band-label">170</div>
+        </div>
+        <div class="eq-band">
+          <input type="range" class="eq-slider-vertical" data-band="2" min="-12" max="12" value="0" step="0.5">
+          <div class="eq-band-label">310</div>
+        </div>
+        <div class="eq-band">
+          <input type="range" class="eq-slider-vertical" data-band="3" min="-12" max="12" value="0" step="0.5">
+          <div class="eq-band-label">600</div>
+        </div>
+        <div class="eq-band">
+          <input type="range" class="eq-slider-vertical" data-band="4" min="-12" max="12" value="0" step="0.5">
+          <div class="eq-band-label">1K</div>
+        </div>
+        <div class="eq-band">
+          <input type="range" class="eq-slider-vertical" data-band="5" min="-12" max="12" value="0" step="0.5">
+          <div class="eq-band-label">3K</div>
+        </div>
+        <div class="eq-band">
+          <input type="range" class="eq-slider-vertical" data-band="6" min="-12" max="12" value="0" step="0.5">
+          <div class="eq-band-label">6K</div>
+        </div>
+        <div class="eq-band">
+          <input type="range" class="eq-slider-vertical" data-band="7" min="-12" max="12" value="0" step="0.5">
+          <div class="eq-band-label">12K</div>
+        </div>
+        <div class="eq-band">
+          <input type="range" class="eq-slider-vertical" data-band="8" min="-12" max="12" value="0" step="0.5">
+          <div class="eq-band-label">14K</div>
+        </div>
+        <div class="eq-band">
+          <input type="range" class="eq-slider-vertical" data-band="9" min="-12" max="12" value="0" step="0.5">
+          <div class="eq-band-label">16K</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="eq-renderer.js"></script>
+</body>
+</html>

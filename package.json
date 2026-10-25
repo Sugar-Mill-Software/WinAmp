@@ -1,0 +1,49 @@
+{
+  "name": "winamp-clone",
+  "version": "1.0.0",
+  "description": "A classic Winamp-style media player built with Electron",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder --mac",
+    "build:dir": "electron-builder --mac --dir"
+  },
+  "keywords": [
+    "winamp",
+    "media-player",
+    "electron"
+  ],
+  "author": "WinAmp Clone",
+  "license": "ISC",
+  "build": {
+    "appId": "com.winamp.clone",
+    "productName": "WinAmp",
+    "mac": {
+      "category": "public.app-category.music",
+      "icon": "assets/icon.icns",
+      "target": [
+        "dmg"
+      ]
+    },
+    "dmg": {
+      "title": "WinAmp",
+      "icon": "assets/icon.icns"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "renderer.js",
+      "playlist-renderer.js",
+      "eq-renderer.js",
+      "index.html",
+      "playlist.html",
+      "equalizer.html",
+      "styles.css",
+      "assets/**/*"
+    ]
+  },
+  "devDependencies": {
+    "electron": "^40.4.1",
+    "electron-builder": "^26.7.0"
+  }
+}

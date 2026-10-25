@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WinAmp</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="winamp-main" class="winamp-window">
+    <!-- Title Bar -->
+    <div class="titlebar" id="titlebar">
+      <div class="titlebar-grip left"></div>
+      <div class="titlebar-text">
+        <span class="title-clamp">W</span>INAMP
+      </div>
+      <div class="titlebar-buttons">
+        <button class="tb-btn tb-minimize" id="btn-minimize" title="Minimize">_</button>
+        <button class="tb-btn tb-shade" id="btn-shade" title="Shade mode">▬</button>
+        <button class="tb-btn tb-close" id="btn-close" title="Close">×</button>
+      </div>
+    </div>
+
+    <!-- Main Display -->
+    <div class="main-display">
+      <!-- Top section: visualizer + track info -->
+      <div class="display-top">
+        <div class="visualizer-section">
+          <canvas id="visualizer" width="76" height="16"></canvas>
+        </div>
+        <div class="track-info-section">
+          <div class="marquee-container">
+            <div class="marquee" id="marquee-text">WINAMP 2.x - Press Open to load a file</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Time display -->
+      <div class="display-bottom">
+        <div class="time-display" id="time-display">
+          <span class="time-minus" id="time-mode"></span>
+          <span class="time-digit" id="time-min1">0</span>
+          <span class="time-digit" id="time-min2">0</span>
+          <span class="time-sep">:</span>
+          <span class="time-digit" id="time-sec1">0</span>
+          <span class="time-digit" id="time-sec2">0</span>
+        </div>
+
+        <div class="display-indicators">
+          <div class="indicator-row">
+            <span class="indicator" id="ind-play">►</span>
+            <span class="indicator" id="ind-pause">❚❚</span>
+            <span class="indicator" id="ind-stop">■</span>
+          </div>
+          <div class="stereo-mono">
+            <span class="sm-label active" id="stereo-ind">STEREO</span>
+            <span class="sm-label" id="mono-ind">MONO</span>
+          </div>
+        </div>
+
+        <div class="bitrate-freq">
+          <div class="kbps"><span id="kbps-val">128</span><span class="unit">kbps</span></div>
+          <div class="khz"><span id="khz-val">44</span><span class="unit">kHz</span></div>
+        </div>
+      </div>
+
+      <!-- Volume & Balance -->
+      <div class="display-controls">
+        <div class="volume-control">
+          <span class="vol-label">VOL</span>
+          <input type="range" min="0" max="100" value="75" class="winamp-slider volume-slider" id="volume-slider">
+        </div>
+        <div class="balance-control">
+          <span class="bal-label">BAL</span>
+          <input type="range" min="-100" max="100" value="0" class="winamp-slider balance-slider" id="balance-slider">
+        </div>
+      </div>
+
+      <!-- Seek bar -->
+      <div class="seek-bar-container">
+        <input type="range" min="0" max="100" value="0" class="winamp-slider seek-slider" id="seek-slider">
+      </div>
+    </div>
+
+    <!-- Action buttons bar -->
+    <div class="action-bar">
+      <div class="action-buttons-left">
+        <button class="action-btn toggle-btn" id="btn-eq" title="Toggle Equalizer">EQ</button>
+        <button class="action-btn toggle-btn" id="btn-pl" title="Toggle Playlist">PL</button>
+      </div>
+    </div>
+
+    <!-- Transport Controls -->
+    <div class="transport-bar">
+      <button class="transport-btn" id="btn-prev" title="Previous">
+        <svg viewBox="0 0 20 20"><polygon points="12,4 4,10 12,16"/><rect x="2" y="4" width="2" height="12"/></svg>
+      </button>
+      <button class="transport-btn" id="btn-play" title="Play">
+        <svg viewBox="0 0 20 20"><polygon points="5,3 17,10 5,17"/></svg>
+      </button>
+      <button class="transport-btn" id="btn-pause" title="Pause">
+        <svg viewBox="0 0 20 20"><rect x="4" y="3" width="4" height="14"/><rect x="12" y="3" width="4" height="14"/></svg>
+      </button>
+      <button class="transport-btn" id="btn-stop" title="Stop">
+        <svg viewBox="0 0 20 20"><rect x="4" y="4" width="12" height="12"/></svg>
+      </button>
+      <button class="transport-btn" id="btn-next" title="Next">
+        <svg viewBox="0 0 20 20"><polygon points="4,4 12,10 4,16"/><rect x="12" y="4" width="2" height="12"/></svg>
+      </button>
+      <button class="transport-btn eject-btn" id="btn-eject" title="Open File">
+        <svg viewBox="0 0 20 20"><polygon points="4,12 10,4 16,12"/><rect x="4" y="14" width="12" height="2"/></svg>
+      </button>
+    </div>
+
+    <!-- Shuffle & Repeat -->
+    <div class="mode-bar">
+      <button class="mode-btn" id="btn-shuffle" title="Shuffle">SHUF</button>
+      <button class="mode-btn" id="btn-repeat" title="Repeat">REP</button>
+    </div>
+  </div>
+
+  <script src="renderer.js"></script>
+</body>
+</html>
